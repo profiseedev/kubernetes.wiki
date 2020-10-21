@@ -1,9 +1,7 @@
-Welcome to the Profisee Platform deployment wiki!
-
 ##### Table of Contents  
-[Upgrade from one version to another via Azure portal](#Upgrade from one version to another via Azure portal)  
-
-
+[Upgrade from one version to another via Azure portal](#UpgradePortal)  
+......    
+<a name="UpgradePortal"/>
 ## Upgrade from one version to another via Azure portal
 
     Goto the kubernetes cluster
