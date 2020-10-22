@@ -258,7 +258,8 @@ Patch it
 	curl -fsSL -o clusterissuer.yaml "https://raw.githubusercontent.com/profiseedev/kubernetes/master/Azure-ARM/clusterissuer.yaml";
 	kubectl apply -f clusterissuer.yaml
 	#more info
-	https://cert-manager.io/docs/faq/troubleshooting/
+	[troubleshooting certificates](https://cert-manager.io/docs/faq/troubleshooting/)
+        [troubleshooting acme](https://cert-manager.io/docs/faq/acme/)
 	
 ## Troubleshooting with Lens
 
