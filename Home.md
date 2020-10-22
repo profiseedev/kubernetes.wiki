@@ -262,6 +262,9 @@ Patch it
 [troubleshooting certificates](https://cert-manager.io/docs/faq/troubleshooting/)
 
 [troubleshooting acme](https://cert-manager.io/docs/faq/acme/)
+
+        #if the certificxate got issued properly but its still in a false state, delete the certificate and a new one will be issued
+        kubectl delete certificate tls-secret
 	
 ## Troubleshooting with Lens
 
