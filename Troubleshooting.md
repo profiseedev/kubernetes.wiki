@@ -1,32 +1,10 @@
 
 ##### Table of Contents  
+[Verify the deployment](#Verify)  
 [Upgrade from one version to another via Azure portal](#UpgradePortal)  
-[Verify the deploymnetl](#Verify)  
-......    
-<a name="UpgradePortal"/>
-## Upgrade from one version to another via Azure portal
 
-    Goto the kubernetes cluster
-    Click on Workloads (preview) on left under Kubernetes resources
-    Click Stateful sets
-    Click on profisee
-    Click on YAML on left
-    Replace the value for image: to use the new release
-	Note the image names have changed going forward.  They are always profiseeplatform:releasename.version.
-	Example
-           2020R1.0		
-             Old - 'profisee.azurecr.io/profisee2020r1:0'
-	     New - 'profisee.azurecr.io/profiseeplatform:2020r1.0'
-	  2020R1.1
-	    Old - 'profisee.azurecr.io/profisee2020r1:1'
-	    New - 'profisee.azurecr.io/profiseeplatform:2020r1.1'
-          Going forward
-            profisee.azurecr.io/profiseeplatform:2020r2.0
-    Click Review + Save
-    Check confirm
-    Save
 
-## Verify:
+# Verify:
 
 1.  Open up cloud shell
     
@@ -59,6 +37,8 @@
 
 6.  Goto Profisee Platform web portal
 	- http(s)://app.company.com/profisee
+	
+# Debug
 
 ## Uninstall profisee and reinstall
 				
@@ -101,6 +81,8 @@
 ## "Edit" a value (logging) in web.config
 
 	((Get-Content -path C:\profisee\services\auth\appsettings.json -Raw) -replace 'Warning','Debug') | Set-Content -Path C:\profisee\services\auth\appsettings.json
+
+<a name="UpgradePortal"/>
 
 ## Upgrade from one version to another via Azure portal
 
@@ -303,38 +285,3 @@ Scroll down to metrics and click install
 	Click save.
 	Your license has been updated.
 	You have to detroy the pod and have it recreate itself for it to take affect.
-## Add AKS cluster to Lens
-
-	Go to Azure portal, open cloud shell
-
-	Run this to "configure" kunectl
-	az aks get-credentials --resource-group MyResourceGroup --name MyAKSCluster --overwrite-existing
-	
-	Get contents of kube.config
-	run kubectl config view --minify --raw
-	copy all the out put of that command (select with mouse, right click copy)
-	
-	Go to Lens
-	Click big plus (+) to add a cluster
-	Click paste as text
-	Goto select contect dropdown and choose the cluster
-	Click outside the dropdown area
-	Click "Add Cluster(s)"
-	Wait for it to connect and now Lens is connected to that aks cluster.
-	
-## Connect to pod (container)
-
-	In Lens, choose workloads, then pods
-	Click on pod - profisee-(x)
-	Click on the "Pod Shell" left icon in top blue nav bar.  This will "connect" you to the container
-	Now in the terminal window (bottom), you are "connected" to the pod (container)
-
-## Replace license with Lens
-
-	In Lens, choose workloads, then Configuration, then secrets
-	Click on profisee-files
-	Paste your new license string supplied byb Profisee Support in textbox under profisee.plic
-	Click save.
-	Your license has been updated.
-	You have to detroy the pod and have it recreate itself for it to take affect.
-
