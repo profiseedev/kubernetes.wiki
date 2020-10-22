@@ -1,7 +1,7 @@
 
 ## Table of Contents  
 - [Verify the deployment](#Verify)  
-- [Debug](#debug)
+- [Troubleshooting](#troubleshooting)
   - [Uninstall profisee and reinstall](#uninstall-profisee-and-reinstall)
   - [Connect to container and look at log](#connect-to-container-and-look-at-log)
   - [Check sql connection from container](#check-sql-connection-from-container)
@@ -62,6 +62,7 @@
 6.  Goto Profisee Platform web portal
 	- http(s)://app.company.com/profisee
 	
+## Troubleshooting:
 
 ## Uninstall profisee and reinstall
 				
