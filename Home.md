@@ -1,5 +1,6 @@
 
 ## Table of Contents  
+Azure
 - [Verify the deployment](#Verify)  
 - [Troubleshooting](#troubleshooting)
   - [Uninstall profisee and reinstall](#uninstall-profisee-and-reinstall)
