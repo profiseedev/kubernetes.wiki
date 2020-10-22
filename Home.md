@@ -20,7 +20,7 @@
   - [If your SQL password has changed, then you need to update it in kubernetees](#if-your-sql-password-has-changed-then-you-need-to-update-it-in-kubernetees)
   - [View container config manager logs "live" in kubernetes](#view-container-config-manager-logs-live-in-kubernetes)
   - [Certificate issues with Let's Encrypt](#certificate-issues-with-lets-encrypt)
-- [Debug with Lens](#debug-with-lens)
+- [Troubleshooting with Lens](#troubleshooting-with-lens)
   - [Install Lens (Kubernetes IDE)](#install-lens-kubernetes-ide)
   - [Enable metrics](#enable-metrics)
   - [Add AKS cluster to Lens](#add-aks-cluster-to-lens)
@@ -259,7 +259,7 @@ Patch it
 	#more info
 	https://cert-manager.io/docs/faq/troubleshooting/
 	
-## Debug with Lens
+## Troubleshooting with Lens
 
 ### Install Lens (Kubernetes IDE)
 
