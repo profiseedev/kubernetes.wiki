@@ -1,13 +1,37 @@
 
 ## Table of Contents  
-[Verify the deployment](#Verify)  
-[Upgrade from one version to another via Azure portal](#UpgradePortal)  
+- [Verify the deployment](#Verify)  
+- [Debug](#debug)
+  - [Uninstall profisee and reinstall](#uninstall-profisee-and-reinstall)
+  - [Connect to container and look at log](#connect-to-container-and-look-at-log)
+  - [Check sql connection from container](#check-sql-connection-from-container)
+  - [Check connection to fileshare](#check-connection-to-fileshare)
+  - [Copying files to/from container](#copying-files-tofrom-container)
+  - ["Edit" a value (logging) in web.config](#edit-a-value-logging-in-webconfig)
+  - [Upgrade from one version to another via Azure portal](#upgrade-from-one-version-to-another-via-azure-portal)
+  - [Upgrade from one version to another via uninstall/reinstall](#upgrade-from-one-version-to-another-via-uninstallreinstall)
+  - [Upgrade from one version to another](#upgrade-from-one-version-to-another)
+  - [Replace license via uninstall/reinstall](#replace-license-via-uninstallreinstall)
+  - [Replace license via Azure portal](#replace-license-via-azure-portal)
+  - [Scale to more than one container](#scale-to-more-than-one-container)
+  - [Uninstall nginx and reinstall](#uninstall-nginx-and-reinstall)
+  - [Add cluster ip address to sql](#add-cluster-ip-address-to-sql)
+  - [Add FileShare volume to container](#add-fileshare-volume-to-container)
+  - [If your SQL password has changed, then you need to update it in kubernetees](#if-your-sql-password-has-changed-then-you-need-to-update-it-in-kubernetees)
+  - [View container config manager logs "live" in kubernetes](#view-container-config-manager-logs-live-in-kubernetes)
+  - [Certificate issues with Let's Encrypt](#certificate-issues-with-lets-encrypt)
+- [Debug with Lens](#debug-with-lens)
+  - [Install Lens (Kubernetes IDE)](#install-lens-kubernetes-ide)
+  - [Enable metrics](#enable-metrics)
+  - [Add AKS cluster to Lens](#add-aks-cluster-to-lens)
+  - [Connect to pod (container)](#connect-to-pod-container)
+  - [Replace license with Lens](#replace-license-with-lens)
 
 
 ## Verify:
 
 1.  Open up cloud shell
-    
+
     Launch Cloud Shell from the top navigation of the Azure portal.
     
     ![CloudShell](https://docs.microsoft.com/en-us/azure/cloud-shell/media/quickstart/shell-icon.png)
