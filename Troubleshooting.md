@@ -1,10 +1,10 @@
 
-##### Table of Contents  
+## Table of Contents  
 [Verify the deployment](#Verify)  
 [Upgrade from one version to another via Azure portal](#UpgradePortal)  
 
 
-# Verify:
+## Verify:
 
 1.  Open up cloud shell
     
@@ -38,7 +38,6 @@
 6.  Goto Profisee Platform web portal
 	- http(s)://app.company.com/profisee
 	
-# Debug
 
 ## Uninstall profisee and reinstall
 				
