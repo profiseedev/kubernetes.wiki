@@ -120,6 +120,8 @@ Azure
 		Not the image names have changed going forward.  They are always profiseeplatform:releasename.version.
 		Example
 			Old - 'profisee.azurecr.io/profisee2020r1:0'
+			New - 'profisee.azurecr.io/profiseeplatform:2020r1.0'
+			Old - 'profisee.azurecr.io/profisee2020r1:1'
 			New - 'profisee.azurecr.io/profiseeplatform:2020r1.1'
 			New - 'profisee.azurecr.io/profiseeplatform:2020r2.0'
 	Click Review + Save
