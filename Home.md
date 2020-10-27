@@ -196,11 +196,12 @@ Patch it
 	
 ### Uninstall nginx and reinstall
 				
+        #unisntall nginx
+	helm uninstall nginx
 	#install nginx
 	helm repo add stable https://kubernetes-charts.storage.googleapis.com/;
 	#get profisee nginx settings
 	curl -fsSL -o nginxSettings.yaml https://raw.githubusercontent.com/profisee/kubernetes/master/Azure-ARM/nginxSettings.yaml;
-	helm uninstall nginx
         #NO Let's Encrypt
 	helm install nginx stable/nginx-ingress --values nginxSettings.yaml --set controller.service.loadBalancerIP=$publicInIP;
         #With Lets Encrypt
