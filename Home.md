@@ -204,7 +204,7 @@ Patch it
         #NO Let's Encrypt
 	helm install nginx stable/nginx-ingress --values nginxSettings.yaml --set controller.service.loadBalancerIP=$publicInIP;
         #With Lets Encrypt
-        DNSHOSTNAME="myhostname.region.cloudapps.azure.com"
+        $DNSHOSTNAME="myhostname.region.cloudapps.azure.com"
 	helm install nginx stable/nginx-ingress --values nginxSettings.yaml --set controller.service.loadBalancerIP=$publicInIP --set controller.service.annotations."service\.beta\.kubernetes\.io/azure-dns-label-name"=$DNSHOSTNAME
 
 ## Add cluster ip address to sql
