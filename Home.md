@@ -201,7 +201,11 @@ Patch it
 	#get profisee nginx settings
 	curl -fsSL -o nginxSettings.yaml https://raw.githubusercontent.com/profisee/kubernetes/master/Azure-ARM/nginxSettings.yaml;
 	helm uninstall nginx
+        #NO Let's Encrypt
 	helm install nginx stable/nginx-ingress --values nginxSettings.yaml --set controller.service.loadBalancerIP=$publicInIP;
+        #With Lets Encrypt
+        DNSHOSTNAME=myhostname.region.cloudapps.azure.com
+	helm install nginx stable/nginx-ingress --values nginxSettings.yaml --set controller.service.loadBalancerIP=$publicInIP --set controller.service.annotations."service\.beta\.kubernetes\.io/azure-dns-label-name"=$DNSHOSTNAME
 
 ## Add cluster ip address to sql
 				
