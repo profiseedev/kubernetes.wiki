@@ -18,7 +18,7 @@ Azure
   - [Uninstall nginx and reinstall](#uninstall-nginx-and-reinstall)
   - [Add cluster ip address to sql](#add-cluster-ip-address-to-sql)
   - [Add FileShare volume to container](#add-fileshare-volume-to-container)
-  - [If your SQL password has changed, then you need to update it in kubernetees](#if-your-sql-password-has-changed-then-you-need-to-update-it-in-kubernetees)
+  - [If your SQL password has changed, then you need to update it in kubernetes](#if-your-sql-password-has-changed-then-you-need-to-update-it-in-kubernetes)
   - [View container config manager logs "live" in kubernetes](#view-container-config-manager-logs-live-in-kubernetes)
   - [Certificate issues with Let's Encrypt](#certificate-issues-with-lets-encrypt)
 - [Troubleshooting with Lens](#troubleshooting-with-lens)
@@ -43,11 +43,11 @@ Azure
     
 3.  The initial deploy will have to download the container which takes about 10 minutes.  Verify its finished downloading the container:
 
-		kubectl describe pod profisee-0 #check status and wait for "Pulling" to finish
+		kubectl --namespace profisee describe pod profisee-0 #check status and wait for "Pulling" to finish
 
 4.  Container can be accessed with the following command:
     
-        kubectl exec -it profisee-0 powershell
+        kubectl --namespace profisee exec -it profisee-0 powershell
 
 5.  System logs can be accessed with the following command:
 
@@ -76,7 +76,7 @@ Azure
 	
 ### Connect to container and look at log
 
-	kubectl exec -it profisee-0 powershell
+	kubectl --namespace profisee exec -it profisee-0 powershell
 	Get-Content C:\Profisee\Configuration\LogFiles\SystemLog.log
 
 ### Check sql connection from container
