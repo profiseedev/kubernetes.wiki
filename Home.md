@@ -70,7 +70,7 @@ Azure
 	helm repo add profisee https://profisee.github.io/kubernetes
 	helm uninstall profiseeplatform2020r1
 	#get settings.yaml from the secret its stored in
-	kubectl get secret profisee-settings -o jsonpath="{.data.Settings\.yaml}" | base64 --decode > Settings.yaml
+	kubectl --namespace profisee get secret profisee-settings -o jsonpath="{.data.Settings\.yaml}" | base64 --decode > Settings.yaml
 	#note the name is now jsut called profiseeplatform without the release name in it like 2020r1
 	helm install profiseeplatform profisee/profisee-platform --values Settings.yaml
 	
@@ -98,10 +98,10 @@ Azure
 ### Copying files to/from container
 
 	#copy file to container
-	kubectl cp appsettings.json profisee-0:profisee/services/auth/appsettings.json
+	kubectl --namespace profisee cp appsettings.json profisee-0:profisee/services/auth/appsettings.json
 
 	#copy file from container
-	kubectl cp profisee-0:profisee/services/auth/appsettings.json appsettings.json
+	kubectl --namespace profisee cp profisee-0:profisee/services/auth/appsettings.json appsettings.json
 	
 ### "Edit" a value (logging) in web.config
 
@@ -134,7 +134,7 @@ Azure
 	helm repo add profisee https://profisee.github.io/kubernetes
 	helm uninstall profiseeplatform2020r1
 	#get settings.yaml from the secret its stored in
-	kubectl get secret profisee-settings -o jsonpath="{.data.Settings\.yaml}" | base64 --decode > Settings.yaml
+	kubectl --namespace profisee get secret profisee-settings -o jsonpath="{.data.Settings\.yaml}" | base64 --decode > Settings.yaml
 	#note the name is now jsut called profiseeplatform without the release name in it like 2020r1 and image.tag will vary based on the minor release.  now its preview but it will be 0 which will be GA
 	helm install profiseeplatform profisee/profisee-platform --values Settings.yaml --set image.repository=profiseeplatform --set image.tag=2020r2.0
 	
@@ -160,14 +160,14 @@ Connect to aks cluster
 
 Patch it
 
-	kubectl patch statefulset profisee --patch $(Get-Content UpdateProfisee.yaml -Raw)
+	kubectl --namespace patch statefulset profisee --patch $(Get-Content UpdateProfisee.yaml -Raw)
 
 ### Replace license via uninstall/reinstall
 
 	helm repo add profisee https://profisee.github.io/kubernetes
 	helm uninstall profiseeplatform2020r1
 	#get settings.yaml from the secret its stored in
-	kubectl get secret profisee-settings -o jsonpath="{.data.Settings\.yaml}" | base64 --decode > Settings.yaml
+	kubectl --namespace profisee get secret profisee-settings -o jsonpath="{.data.Settings\.yaml}" | base64 --decode > Settings.yaml
 	helm install profiseeplatform profisee/profisee-platform --values Settings.yaml --set licenseFileData=PastedBase64LicenseString
 
 ### Replace license via Azure portal
@@ -192,7 +192,7 @@ Patch it
 ### Scale to more than one container
 
 	#this will add another pod (container) to have two servers that are completely load balanced
-	kubectl scale sts profisee --replicas=2
+	kubectl --namespace scale sts profisee --replicas=2
 	
 ### Uninstall nginx and reinstall
 				
@@ -210,7 +210,7 @@ Patch it
 
 ## Add cluster ip address to sql
 				
-	#If you are haing odd sql connection issues fr omteh container(s), try adding the outbound ip ti the sql firewall
+	#If you are having odd sql connection issues from the container(s), try adding the outbound ip to the sql firewall
 	#from in the container run this to get the outbound ip of the cluster
 	Invoke-RestMethod http://ipinfo.io/json | Select -exp ip
 	"goto sql server firewall and add it
@@ -229,7 +229,7 @@ Patch it
 	sed -i -e 's/$STORAGEACCOUNTNAME/'"$STORAGEACCOUNTNAME"'/g' StatefullSet_AddAzureFileVolume.yaml
 	sed -i -e 's/$STORAGEACCOUNTKEY/'"$FILEREPOPASSWORD"'/g' StatefullSet_AddAzureFileVolume.yaml
 	sed -i -e 's/$STORAGEACCOUNTFILESHARENAME/'"$STORAGEACCOUNTFILESHARENAME"'/g' StatefullSet_AddAzureFileVolume.yaml
-	kubectl apply -f StatefullSet_AddAzureFileVolume.yaml
+	kubectl --namespace profisee apply -f StatefullSet_AddAzureFileVolume.yaml
 
 ### If your SQL password has changed, then you need to update it in kubernetees
 
@@ -251,19 +251,19 @@ Patch it
 
 	Starting with 2020R2, the configuration manager log (startup) is now streamed to kubernetes
 	you can view it by running this, the -f is "follow" and will stream it as it goes (tail)
-	kubectl logs profisee-0 -f
+	kubectl --namespace profisee logs profisee-0 -f
 	
 ### Certificate issues with Let's Encrypt
 
 	#look at the certificate
-	kubectl get certificate
+	kubectl --namespace profisee get certificate
 	#if Ready is false, then get details
-	kubectl describe certificate
+	kubectl --namespace profisee describe certificate
 	#if error, look at the request
-	kubectl describe certificaterequest
+	kubectl --namespace profisee describe certificaterequest
 	#if there is an about the cluster issuer, make sure there is one, if not, run this
 	curl -fsSL -o clusterissuer.yaml "https://raw.githubusercontent.com/profiseedev/kubernetes/master/Azure-ARM/clusterissuer.yaml";
-	kubectl apply -f clusterissuer.yaml
+	kubectl --namespace profisee apply -f clusterissuer.yaml
 
 
 [troubleshooting certificates](https://cert-manager.io/docs/faq/troubleshooting/)
@@ -271,7 +271,7 @@ Patch it
 [troubleshooting acme](https://cert-manager.io/docs/faq/acme/)
 
         #if the certificxate got issued properly but its still in a false state, delete the certificate and a new one will be issued
-        kubectl delete certificate tls-secret
+        kubectl --namespace profisee delete certificate tls-secret
 	
 ## Troubleshooting with Lens
 
@@ -293,7 +293,7 @@ Scroll down to metrics and click install
 
 	Go to Azure portal, open cloud shell
 
-	Run this to "configure" kunectl
+	Run this to "configure" kubectl
 	az aks get-credentials --resource-group MyResourceGroup --name MyAKSCluster --overwrite-existing
 	
 	Get contents of kube.config
