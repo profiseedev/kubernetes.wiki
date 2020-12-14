@@ -67,12 +67,12 @@ Azure
 
 ### Uninstall profisee and reinstall
 				
-	helm repo add profisee https://profisee.github.io/kubernetes
-	helm uninstall profiseeplatform2020r1
+	helm --namespace profisee repo add profisee https://profisee.github.io/kubernetes
+	helm --namespace profisee uninstall profiseeplatform2020r1
 	#get settings.yaml from the secret its stored in
 	kubectl --namespace profisee get secret profisee-settings -o jsonpath="{.data.Settings\.yaml}" | base64 --decode > Settings.yaml
 	#note the name is now jsut called profiseeplatform without the release name in it like 2020r1
-	helm install profiseeplatform profisee/profisee-platform --values Settings.yaml
+	helm --namespace profisee install profiseeplatform profisee/profisee-platform --values Settings.yaml
 	
 ### Connect to container and look at log
 
@@ -131,12 +131,12 @@ Azure
 	
 ### Upgrade from one version to another via uninstall/reinstall
 
-	helm repo add profisee https://profisee.github.io/kubernetes
-	helm uninstall profiseeplatform2020r1
+	helm --namespace profisee repo add profisee https://profisee.github.io/kubernetes
+	helm --namespace profisee uninstall profiseeplatform2020r1
 	#get settings.yaml from the secret its stored in
 	kubectl --namespace profisee get secret profisee-settings -o jsonpath="{.data.Settings\.yaml}" | base64 --decode > Settings.yaml
 	#note the name is now jsut called profiseeplatform without the release name in it like 2020r1 and image.tag will vary based on the minor release.  now its preview but it will be 0 which will be GA
-	helm install profiseeplatform profisee/profisee-platform --values Settings.yaml --set image.repository=profiseeplatform --set image.tag=2020r2.0
+	helm --namespace profisee  install profiseeplatform profisee/profisee-platform --values Settings.yaml --set image.repository=profiseeplatform --set image.tag=2020r2.0
 	
 ### Upgrade from one version to another
 
@@ -164,11 +164,11 @@ Patch it
 
 ### Replace license via uninstall/reinstall
 
-	helm repo add profisee https://profisee.github.io/kubernetes
-	helm uninstall profiseeplatform2020r1
+	helm --namespace profisee repo add profisee https://profisee.github.io/kubernetes
+	helm --namespace profisee uninstall profiseeplatform2020r1
 	#get settings.yaml from the secret its stored in
 	kubectl --namespace profisee get secret profisee-settings -o jsonpath="{.data.Settings\.yaml}" | base64 --decode > Settings.yaml
-	helm install profiseeplatform profisee/profisee-platform --values Settings.yaml --set licenseFileData=PastedBase64LicenseString
+	helm --namespace profisee install profiseeplatform profisee/profisee-platform --values Settings.yaml --set licenseFileData=PastedBase64LicenseString
 
 ### Replace license via Azure portal
 
@@ -197,16 +197,16 @@ Patch it
 ### Uninstall nginx and reinstall
 				
     #uninstall nginx
-	helm uninstall nginx
+	helm --namespace profisee uninstall nginx
 	#install nginx
-	helm repo add stable https://kubernetes-charts.storage.googleapis.com/;
+	helm --namespace profisee repo add stable https://kubernetes-charts.storage.googleapis.com/;
 	#get profisee nginx settings
 	curl -fsSL -o nginxSettings.yaml https://raw.githubusercontent.com/profisee/kubernetes/master/Azure-ARM/nginxSettings.yaml;
     #NO Let's Encrypt
-	helm install nginx stable/nginx-ingress --values nginxSettings.yaml --set controller.service.loadBalancerIP=$publicInIP;
+	helm --namespace profisee install nginx stable/nginx-ingress --values nginxSettings.yaml --set controller.service.loadBalancerIP=$publicInIP;
     #With Lets Encrypt
     $DNSHOSTNAME="myUniqueHostnameInTheRegion"
-	helm install nginx stable/nginx-ingress --values nginxSettings.yaml --set controller.service.loadBalancerIP=$publicInIP --set controller.service.annotations."service\.beta\.kubernetes\.io/azure-dns-label-name"=$DNSHOSTNAME
+	helm --namespace profisee install nginx stable/nginx-ingress --values nginxSettings.yaml --set controller.service.loadBalancerIP=$publicInIP --set controller.service.annotations."service\.beta\.kubernetes\.io/azure-dns-label-name"=$DNSHOSTNAME
 
 ## Add cluster ip address to sql
 				
