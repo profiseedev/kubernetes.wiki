@@ -160,7 +160,7 @@ Connect to aks cluster
 
 Patch it
 
-	kubectl --namespace patch statefulset profisee --patch $(Get-Content UpdateProfisee.yaml -Raw)
+	kubectl --namespace profisee patch statefulset profisee --patch $(Get-Content UpdateProfisee.yaml -Raw)
 
 ### Replace license via uninstall/reinstall
 
@@ -192,7 +192,7 @@ Patch it
 ### Scale to more than one container
 
 	#this will add another pod (container) to have two servers that are completely load balanced
-	kubectl --namespace scale sts profisee --replicas=2
+	kubectl --namespace profisee scale sts profisee --replicas=2
 	
 ### Uninstall nginx and reinstall
 				
