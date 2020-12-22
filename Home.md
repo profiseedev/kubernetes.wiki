@@ -261,9 +261,6 @@ Patch it
 	kubectl --namespace profisee describe certificate
 	#if error, look at the request
 	kubectl --namespace profisee describe certificaterequest
-	#if there is an about the cluster issuer, make sure there is one, if not, run this
-	curl -fsSL -o clusterissuer.yaml "https://raw.githubusercontent.com/profiseedev/kubernetes/master/Azure-ARM/clusterissuer.yaml";
-	kubectl --namespace profisee apply -f clusterissuer.yaml
 
 
 [troubleshooting certificates](https://cert-manager.io/docs/faq/troubleshooting/)
@@ -271,7 +268,7 @@ Patch it
 [troubleshooting acme](https://cert-manager.io/docs/faq/acme/)
 
         #if the certificxate got issued properly but its still in a false state, delete the certificate and a new one will be issued
-        kubectl --namespace profisee delete certificate tls-secret
+        kubectl --namespace profisee delete certificate profisee-tls-ingress
 	
 ## Troubleshooting with Lens
 
