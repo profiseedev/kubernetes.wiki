@@ -73,8 +73,8 @@ Azure
 	kubectl --namespace profisee get secret profisee-settings -o jsonpath="{.data.Settings\.yaml}" | base64 --decode > Settings.yaml
 	#note the name is now jsut called profiseeplatform without the release name in it like 2020r1
 	helm --namespace profisee install profiseeplatform profisee/profisee-platform --values Settings.yaml
-        #when installing after uninstalling you get an error that something still exists, run this
-        helm template profiseeplatform profisee/profisee-platform | kubectl delete -f - 
+    #when installing after uninstalling you get an error that something still exists, run this
+    helm --namespace profisee template profiseeplatform profisee/profisee-platform | kubectl delete -f - 
 	
 ### Connect to container and look at log
 
