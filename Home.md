@@ -269,8 +269,10 @@ Patch it
 
 [troubleshooting acme](https://cert-manager.io/docs/faq/acme/)
 
-        #if the certificxate got issued properly but its still in a false state, delete the certificate and a new one will be issued
+        #if the certificate got issued properly but its still in a false state, delete the certificate and a new one will be issued
         kubectl --namespace profisee delete certificate profisee-tls-ingress
+
+       #if the certificate expires, use the above command to delete the expired certificate and a new one will be issued
 	
 ## Troubleshooting with Lens
 
